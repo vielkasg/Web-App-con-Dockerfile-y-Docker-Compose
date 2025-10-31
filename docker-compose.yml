@@ -1,0 +1,37 @@
+
+services:
+  web:
+    image: php:8.2-apache
+    container_name: app-php
+    ports:
+      - "8080:80"
+    volumes:
+      - ./src:/var/www/html
+    depends_on:
+      - db
+    command: > 
+      bash -c "docker-php-ext-install pdo pdo_mysql && apache2-foreground"
+    networks:
+      - app-network
+
+  db:
+    image: mysql:8.0
+    container_name: app-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: vielkaroot2025+
+      MYSQL_DATABASE: practica_php
+      MYSQL_USER: usuario
+      MYSQL_PASSWORD: practica2025
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
